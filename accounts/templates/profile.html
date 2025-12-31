@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+    <div style="width:60%; margin:auto; margin-top:30px;">
+        <h2>Update {{ user.username }} your Profile</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <!-- {{form | crispy}} -->
+             {% for fm in form %}
+              {{fm.label_tag}}
+              {{fm}}
+              <p style="color: red">{{fm.errors}}</p>
+             {% endfor %}
+             <button class="btn btn-primary mt-4">Submit</button>
+        </form>
+        <a class='btn btn-warning mt-2' href="{% url 'change_pass' %}">Change your password using old Password.</a>
+        <a class='btn btn-danger mt-2' href="{% url 'set_pass' %}">Set your password without old Password.</a>
+    </div>
+
+{% endblock %}

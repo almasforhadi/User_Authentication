@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+    <div style="width:60%; margin:auto; margin-top:30px;">
+        <h2>Please signin for more features.</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <!-- {{form | crispy}} -->
+             {% for fm in form %}
+              {{fm.label_tag}}
+              {{fm}}
+              <p style="color: red">{{fm.errors}}</p>
+             {% endfor %}
+             <button class="btn btn-primary mt-4">Submit</button>
+        </form>
+    </div>
+{% endblock %}
